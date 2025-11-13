@@ -2157,4 +2157,4 @@ Para o usuário, todo esse processo de atualização é invisível. A aplicaçã
 - [SimpleJWT](https://django-rest-framework-simplejwt.readthedocs.io/en/latest/)
 
 ----
-#  **Qualquer dúvida, sempre consulte a `Documentação` do projeto que foram deixados no inicio do documento.**
+#  **Qualquer dúvida, sempre consulte a `Documentação` do projeto que foi deixado no inicio do documento.**
