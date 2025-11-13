@@ -10,8 +10,8 @@ Antes de qualquer estudo, nada substitui a documentação oficial do Django e Dj
 
 ### Documentação Oficial
 
-**[Django](https://www.djangoproject.com/)**
-**[Django Rest Framework](https://www.django-rest-framework.org/)**
+- **[Django](https://www.djangoproject.com/)**
+- **[Django Rest Framework](https://www.django-rest-framework.org/)**
 ---
 ## Conceitos
 
