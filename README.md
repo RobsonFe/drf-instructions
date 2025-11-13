@@ -3,7 +3,7 @@
 ## Descrição:
 - Esse guia consiste em um mapeamento de com as features mais utilizadas do Django e Django Rest Framework para desenvolvimento de Software. 
 - Esse guia facilita a utilização de métodos com técnicas para implementações em projetos django. 
-- Seguindo as instruções desse documento, voce conseguirá ter uma base para inicio de projetos com Django e Django Rest Framework. 
+- Seguindo as instruções desse documento, você conseguirá ter uma base para início de projetos com Django e Django Rest Framework. 
 ---
 ### Aviso
 Antes de qualquer estudo, nada substitui a documentação oficial do Django e Django Rest Framework, e o objetivo desse guia é facilitar o entendimento do framework para futuras implementações.
@@ -36,18 +36,18 @@ INSTALLED_APPS = [
 ]
 ```
 
-Após essa instalação, voce já pode utilizar o app dentro do projeto django. 
+Após essa instalação, você já pode utilizar o app dentro do projeto django. 
 
-Por quê os apps são a parte do projeto ?
-- **R:** O Django tenta fazer com que cada app seja plugavél, ou seja, ser utilizado em qualquer outro projeto por principio. 
-De inicio, vamos entender como funcionam algumas partes do django para efetivamente saber como usar cada ferramenta. 
+Por que os apps são a parte do projeto?
+- **R:** O Django tenta fazer com que cada app seja plugável, ou seja, ser utilizado em qualquer outro projeto por princípio. 
+De início, vamos entender como funcionam algumas partes do django para efetivamente saber como usar cada ferramenta. 
 
 ## Model
 
 ### Descrição: 
 As `models` são a **fonte única e definitiva da verdade** sobre os seus dados. Elas representam as entidades e suas relações de forma abstrata, permitindo que o Django (através do seu ORM - Object-Relational Mapper) traduza classes Python em estruturas complexas de banco de dados, como tabelas, colunas e chaves estrangeiras.
 
-Uma observação importante sobre a ORM do Django, é que voce pode conectar varios bancos de dados de uma vez para uma escalabilidade e tambem é possivel mudar de banco de dados sem alterar o código do projeto.
+Uma observação importante sobre a ORM do Django, é que você pode conectar vários bancos de dados de uma vez para uma escalabilidade e também é possível mudar de banco de dados sem alterar o código do projeto.
 
 Em vez de escrever `CREATE TABLE` em SQL, você define uma classe em Python.
 
@@ -175,7 +175,7 @@ Depois de salvar o arquivo `api/models.py` com o código acima, o Django ainda n
 
 A partir deste ponto, suas tabelas estão criadas e prontas para receber dados através do ORM do Django.
 
-### Referencia: 
+### Referência: 
 - [Model do Django](https://docs.djangoproject.com/pt-br/5.2/topics/db/models/)
 
 # QuerySet
@@ -288,7 +288,7 @@ livro = Livro.objects.get(titulo="Dom Casmurro")
 # SQL: SELECT * FROM api_livro WHERE titulo = 'Dom Casmurro';
 ```
 
-> **Atenção\!** Use `get()` com cuidado.
+> **Atenção!** Use `get()` com cuidado.
 >
 >   * Se ele não encontrar **nenhum** objeto, ele gera um erro: `Autor.DoesNotExist`.
 >   * Se ele encontrar **mais de um** objeto, ele gera outro erro: `Autor.MultipleObjectsReturned`.
@@ -397,7 +397,7 @@ print(livro.autor.biografia)
 #### Acesso Reverso (Do "Um" para os "Muitos")
 
 Quando você tem um objeto `Autor`, como pegar todos os seus `Livros`?
-Usando o `related_name="livros"` que definimos no model `Livro`\!
+Usando o `related_name="livros"` que definimos no model `Livro`!
 
 ```python
 autor = Autor.objects.get(nome="Machado de Assis")
@@ -412,7 +412,7 @@ livros_antigos_do_autor = autor.livros.filter(data_publicacao__year__lt=1890)
 print(f"O autor {autor.nome} tem {livros_do_autor.count()} livros no total.")
 ```
 
-# Performace nas Queries
+# Performance nas Queries
 
 ## Otimizando Consultas: O Próximo Nível do QuerySet
 
@@ -447,7 +447,7 @@ for livro in livros:
     # ... e assim por diante
 ```
 
-Se tivermos 100 livros, este código fará **101 consultas** ao banco de dados\! (1 para pegar os livros + 100 para pegar o autor de cada livro). Isso é o problema do N+1.
+Se tivermos 100 livros, este código fará **101 consultas** ao banco de dados! (1 para pegar os livros + 100 para pegar o autor de cada livro). Isso é o problema do N+1.
 
 Para resolver isso, temos duas ferramentas principais: `select_related` e `prefetch_related`.
 
@@ -518,7 +518,7 @@ for autor in autores:
         print(f"  - {livro.titulo}")
 ```
 
-**Resultado:** 2 consultas totais (sempre\!), em vez de N+1.
+**Resultado:** 2 consultas totais (sempre!), em vez de N+1.
 
 | Método | Quando Usar | Como Funciona (SQL) |
 | :--- | :--- | :--- |
@@ -780,7 +780,7 @@ class Autor(BaseTimestampedModel):
 
 Sem `db_index=True`, uma busca por `nome` em uma tabela com 1 milhão de autores fará um "Full Table Scan" (lerá os 1 milhão de registros) e será *extremamente* lenta. Com o índice, a busca será quase instantânea.
 
-### Referencia:
+### Referência:
 - [QuerySets](https://docs.djangoproject.com/en/5.2/ref/models/querysets/)
 
 ## Filtros e Agregações
@@ -854,7 +854,7 @@ livros = Livro.objects.filter(autor__nome__istartswith="m")
 
   * **Models envolvidos:** Começamos em `Autor` e pulamos para `Livro`.
   * **Como?** `Autor.objects.filter( ... )`
-  * **Filtro:** `livros` (usa o `related_name` que definimos\!) `__` `data_publicacao` (acessa o campo do `Livro`) `__` `year__lt` (aplica o *lookup*).
+  * **Filtro:** `livros` (usa o `related_name` que definimos!) `__` `data_publicacao` (acessa o campo do `Livro`) `__` `year__lt` (aplica o *lookup*).
 
 
 ```python
@@ -864,7 +864,7 @@ autores = Autor.objects.filter(livros__data_publicacao__year__lt=1890)
 
 **SQL (Conceitual):** `SELECT * FROM api_autor WHERE EXISTS (SELECT 1 FROM api_livro WHERE ... AND data_publicacao ... < 1890)`
 
-**Atenção: Duplicatas\!**
+**Atenção: Duplicatas!**
 Se um autor escreveu *dois* livros antes de 1890, ele aparecerá *duas vezes* no resultado acima. Para consertar isso, você pode usar `.distinct()`:
 
 ```python
@@ -995,7 +995,7 @@ print(resultado)
 
 Com isso, você tem uma visão completa de como sumarizar dados, seja por linha (`annotate`) ou no total (`aggregate`), finalizando os conceitos mais importantes do ORM do Django.
 
-### Referencias:
+### Referências:
 - [Aggregation](https://docs.djangoproject.com/pt-br/5.2/topics/db/aggregation/)
 
 -----
@@ -1172,7 +1172,7 @@ class LivroSerializer(serializers.ModelSerializer):
 }
 ```
 
-Isso é ruim para o frontend\! Ele teria que fazer outra requisição (`/api/autores/1/`) para descobrir o nome.
+Isso é ruim para o frontend! Ele teria que fazer outra requisição (`/api/autores/1/`) para descobrir o nome.
 
 Temos 3 formas de melhorar isso:
 
@@ -1226,7 +1226,7 @@ class LivroSerializer(serializers.ModelSerializer):
 ```
 
   * **Pró:** Envia todos os dados de uma vez. O frontend adora.
-  * **Contra:** Pode causar o **problema N+1**. Se você listar 100 livros, fará 101 consultas (1 para os livros, 100 para os autores). **Solução:** Use `select_related('autor')` na *View*\!
+  * **Contra:** Pode causar o **problema N+1**. Se você listar 100 livros, fará 101 consultas (1 para os livros, 100 para os autores). **Solução:** Use `select_related('autor')` na *View*!
 
 -----
 
@@ -1446,7 +1446,7 @@ E lembra na **Seção de Performance do ORM** que isso causa o **problema N+1** 
 
 A solução que aprendemos foi usar `select_related('autor')`.
 
-Onde colocamos esse `select_related` em uma Generic View? **No `get_queryset()`\!**
+Onde colocamos esse `select_related` em uma Generic View? **No `get_queryset()`!**
 
 ```python
 # api/views.py
@@ -1707,7 +1707,7 @@ Agora você conhece as 3 formas de criar Views no DRF:
       * **Contra:** Você "perde" o controle explícito das URLs (elas são geradas por convenção).
       * **Quando:** O padrão para a vasta maioria dos CRUDs em APIs RESTful. Se você tem um model e quer expô-lo via API, comece aqui.
 
-### Referencias:
+### Referências:
 
 - [Views](https://www.django-rest-framework.org/api-guide/views/)
 - [Generics](https://www.django-rest-framework.org/api-guide/generic-views/)
@@ -1788,7 +1788,7 @@ Aqui estão as mais importantes:
   * **`AllowAny`**: (Padrão) Permite acesso a qualquer um, incluindo usuários anônimos (`AnonymousUser`).
   * **`IsAuthenticated`**: Permite acesso *apenas* a usuários autenticados (ou seja, `request.user` não pode ser `AnonymousUser`).
   * **`IsAdminUser`**: Permite acesso *apenas* a usuários administradores (`user.is_staff == True`).
-  * **`IsAuthenticatedOrReadOnly`**: **A mais útil\!** Ela permite que qualquer um faça requisições "seguras" (`GET`, `HEAD`, `OPTIONS`), mas exige autenticação para qualquer requisição de "escrita" (`POST`, `PUT`, `PATCH`, `DELETE`).
+  * **`IsAuthenticatedOrReadOnly`**: **A mais útil!** Ela permite que qualquer um faça requisições "seguras" (`GET`, `HEAD`, `OPTIONS`), mas exige autenticação para qualquer requisição de "escrita" (`POST`, `PUT`, `PATCH`, `DELETE`).
 
 #### Aplicando Permissões nas nossas Views
 
@@ -1941,7 +1941,7 @@ class AutorDetalheView(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = AutorSerializer
 ```
 
-E pronto\! Agora nossa API tem uma lógica de permissão em nível de objeto, que é segura e robusta.
+E pronto! Agora nossa API tem uma lógica de permissão em nível de objeto, que é segura e robusta.
 
 ## 13\. Autenticação Moderna com JWT (Simple JWT)
 
@@ -2025,7 +2025,7 @@ REST_FRAMEWORK = {
 }
 ```
 
-**Pronto\!** A partir de agora, as permissões como `IsAuthenticated` vão *automaticamente* funcionar com JWT. Elas não se importam *como* o `request.user` foi preenchido, apenas *se* ele foi preenchido.
+**Pronto!** A partir de agora, as permissões como `IsAuthenticated` vão *automaticamente* funcionar com JWT. Elas não se importam *como* o `request.user` foi preenchido, apenas *se* ele foi preenchido.
 
 #### (Opcional) Configurando o Tempo de Vida dos Tokens
 
@@ -2150,11 +2150,11 @@ O cliente, ao ver esse erro, deve **automaticamente e em silêncio**:
 
 Para o usuário, todo esse processo de atualização é invisível. A aplicação apenas "continua funcionando" sem pedir que ele faça login novamente.
 ----
-### Referencias: 
+### Referências: 
 - [ViewSets](https://www.django-rest-framework.org/api-guide/viewsets/)
 - [Autenticação](https://www.django-rest-framework.org/api-guide/authentication/)
 - [Permissions](https://www.django-rest-framework.org/api-guide/permissions/)
 - [SimpleJWT](https://django-rest-framework-simplejwt.readthedocs.io/en/latest/)
 
 ----
-#  **Qualquer dúvida, sempre consulte a `Documentação` do projeto que foi deixado no inicio do documento.**
+#  **Qualquer dúvida, sempre consulte a `Documentação` do projeto que foram deixados no início do documento.**
